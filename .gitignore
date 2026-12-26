@@ -1,0 +1,58 @@
+# ===== 密钥与本地环境 =====
+.env
+.env.*
+!.env.ai.example
+!.env.oss.example
+!.env.openclaw.example
+!.env.db.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ===== 构建产物 =====
+target/
+**/target/
+.m2repo/
+**/.m2repo/
+node_modules/
+dist/
+build/
+*.jar
+*.war
+*.class
+*.log
+
+# ===== 本地数据与运行目录 =====
+data/
+local_app/data/
+*.sqlite
+*.sqlite3
+*.db
+logs/
+log/
+
+# ===== 测试与覆盖率 =====
+coverage/
+test-results/
+**/surefire-reports/
+**/failsafe-reports/
+
+# ===== IDE / 系统 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ===== 内部资料（不随公开仓库发布） =====
+archive/
+.research/
+MEMORY.md
+OpenClaw对接部署方案.md
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+venv/

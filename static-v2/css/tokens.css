@@ -1,0 +1,163 @@
+/* ===========================================================
+   tokens.css — 设计令牌
+   依据《口腔医疗 App · 干净整洁风格 UI 设计提示词》
+   唯一色值来源：页面与组件禁止硬编码颜色
+   =========================================================== */
+:root {
+  /* 图表色板（ECharts） */
+  --chart-1: #00bfa5;
+  --chart-2: #2196f3;
+  --chart-3: #22d3ee;
+  --chart-4: #12b76a;
+  --chart-5: #ff9800;
+  --chart-6: #7c5cff;
+  --chart-7: #f4557a;
+  /* 品牌 · 青绿 */
+  --brand-50: #e8f8f3; /* 薄荷浅底 */
+  --brand-100: #d3f0e8;
+  --brand-200: #a8e3d6;
+  --brand-300: #6fd3c1;
+  --brand-400: #2ac9ae;
+  --brand-500: #00bfa5; /* 主色 */
+  --brand-600: #00a98f; /* 薄荷绿字 */
+  --brand-700: #008f78;
+  --brand-800: #007363;
+
+  /* 辅助蓝 */
+  --blue-500: #2196f3;
+  --blue-50: #eaf4fe;
+
+  /* 墨蓝（后台/深色面） */
+  --ink-950: #070e17;
+  --ink-900: #0b1622;
+  --ink-800: #101f2e;
+  --ink-700: #17293b;
+
+  /* 石板灰 */
+  --slate-50: #f7f9fc;
+  --slate-100: #f1f5f9;
+  --slate-200: #ebf0f5;
+  --slate-300: #dce5ee;
+  --slate-400: #9aa8b8;
+  --slate-500: #6b7c8d;
+  --slate-600: #55677a;
+  --slate-700: #33465a;
+  --slate-900: #1b2a3a;
+
+  /* 功能色 */
+  --cyan-400: #22d3ee;
+  --violet-500: #7c5cff;
+  --amber-500: #ff9800;
+  --orange-500: #ff8a3d;
+  --green-500: #12b76a;
+  --rose-500: #f4557a;
+  --red-600: #d92d20;
+
+  /* 文本 */
+  --text-1: #1b2a3a;
+  --text-2: #33465a;
+  --text-3: #6b7c8d;
+  --text-4: #9aa8b8;
+  --text-inv: #ffffff;
+
+  /* 面与线 */
+  --bg-page: #f4f7fb;
+  --bg-card: #ffffff;
+  --bg-hover: #f1fbf8;
+  --bg-sunken: #f1f5f9;
+  --border: #ebf0f5;
+  --border-strong: #dce5ee;
+
+  /* 状态语义 */
+  --st-pending-fg: #b45309;
+  --st-pending-bg: #fff7e8;
+  --st-pending-bd: #ffe0b2;
+  --st-pending-dot: #ff9800;
+  --st-confirmed-fg: #1570ef;
+  --st-confirmed-bg: #eaf2ff;
+  --st-confirmed-bd: #c7dbff;
+  --st-confirmed-dot: #2e90fa;
+  --st-done-fg: #067647;
+  --st-done-bg: #e8f8f0;
+  --st-done-bd: #b7ebd2;
+  --st-done-dot: #12b76a;
+  --st-cancel-fg: #6b7c8d;
+  --st-cancel-bg: #f1f5f9;
+  --st-cancel-bd: #e4ebf3;
+  --st-cancel-dot: #9aa8b8;
+  --st-reject-fg: #b42318;
+  --st-reject-bg: #fef0ef;
+  --st-reject-bd: #ffd3ce;
+  --st-reject-dot: #f4557a;
+  --st-expired-fg: #9aa8b8;
+  --st-expired-bg: #f8fafc;
+  --st-expired-bd: #eef2f7;
+  --st-expired-dot: #cbd5e1;
+
+  /* 渐变与光 */
+  --grad-hero: linear-gradient(135deg, #00c9b1 0%, #1e90ff 100%);
+  --grad-brand: linear-gradient(135deg, #00c9b1 0%, #00a98f 100%);
+  --grad-sidebar: linear-gradient(180deg, #0b1622 0%, #12283a 100%);
+
+  /* 圆角：卡片 22 / 图标容器 14 / 标签按钮全圆角 */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-2xl: 26px;
+  --r-full: 999px;
+
+  /* 阴影：仅卡片使用极淡青色柔光 */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 6px 24px rgba(0, 120, 130, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 48px rgba(15, 23, 42, 0.12);
+  --shadow-brand: 0 6px 16px rgba(0, 191, 165, 0.28);
+
+  /* 间距 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+
+  /* 字号 */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 28px;
+  --fs-4xl: 34px;
+
+  /* 结构 */
+  --app-w: 480px;
+  --page-pad: 20px;
+  --topbar-h: 52px;
+  --tabbar-h: 60px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  /* 层级 */
+  --z-tabbar: 900;
+  --z-demo: 950;
+  --z-sheet: 1000;
+  --z-toast: 1600;
+
+  /* 动效 */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+
+  /* 字体 */
+  --font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-num: "Inter", "SF Pro Text", -apple-system, "PingFang SC", sans-serif;
+}

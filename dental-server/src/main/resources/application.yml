@@ -1,0 +1,140 @@
+server:
+  port: ${SERVER_PORT:8081}
+  compression:
+    enabled: true
+  tomcat:
+    max-swallow-size: -1
+
+spring:
+  application:
+    name: dental-server
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:dental_clinic}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: ${DB_USER:dental}
+    password: ${DB_PASSWORD:change-me}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      # 拿不到连接时尽快失败，避免登录页长时间转圈
+      connection-timeout: 4000
+      validation-timeout: 2000
+      # 启动时不因数据库暂时不可用而失败（恢复后自动重连）
+      initialization-fail-timeout: -1
+      keepalive-time: 60000
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  jackson:
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+app:
+  ai:
+    # mock：本地规则回答（演示）；openclaw：调用 OpenClaw 智能体
+    mode: ${AI_MODE:mock}
+    name: ${AI_NAME:余小弦}
+    avatar: ${AI_AVATAR:/assets/ai-robot.webp}
+    openclaw:
+      base-url: ${OPENCLAW_BASE_URL:}
+      agent-id: ${OPENCLAW_AGENT_ID:}
+      api-key: ${OPENCLAW_API_KEY:}
+      # 支持 {agentId} 占位；按智能体实际路由调整
+      path: ${OPENCLAW_PATH:/v1/agents/{agentId}/chat}
+      timeout-ms: ${OPENCLAW_TIMEOUT_MS:20000}
+    # 会员端只回答知识库（MEMORY.md）内容：true=不调用大模型
+    kb-only: ${AI_KB_ONLY:false}
+    # 可选：叠加外部知识库文件（与内置 clinic-kb.md 同格式）
+    kb-file: ${AI_KB_FILE:}
+    # 未命中知识库时的固定话术
+    kb-miss: ${AI_KB_MISS:这个问题我这边没有准确信息，请致电 022-1234 5678 咨询前台。}
+    # OpenClaw Gateway（WebSocket 直连，仅后端可见 token）
+    gateway:
+      url: ${OPENCLAW_WS_URL:}
+      token: ${OPENCLAW_WS_TOKEN:}
+      # bearer：HTTP 头鉴权；frame：首帧 JSON 鉴权；both：两者都发
+      auth-mode: ${OPENCLAW_WS_AUTH_MODE:bearer}
+      auth-frame: ${OPENCLAW_WS_AUTH_FRAME:{"type":"auth","token":"{token}"}}
+      connect-timeout-ms: ${OPENCLAW_WS_TIMEOUT_MS:8000}
+    # 病历智能体：留空则复用上面的 agent；可单独指定病历专用 agent
+    case:
+      mode: ${AI_CASE_MODE:}
+      agent-id: ${OPENCLAW_CASE_AGENT_ID:}
+      path: ${OPENCLAW_CASE_PATH:/v1/agents/{agentId}/case-optimize}
+      sync-path: ${OPENCLAW_CASE_SYNC_PATH:/v1/agents/{agentId}/knowledge}
+      # V2.43/2.44：OpenAI 兼容病历生成（与 OpenClaw 互斥，按 case.mode 选择）
+      base-url: ${AI_CASE_BASE_URL:}
+      api-key: ${AI_CASE_API_KEY:}
+      model: ${AI_CASE_MODEL:}
+      openai-path: ${AI_CASE_PATH:/chat/completions}
+      timeout-ms: ${AI_CASE_TIMEOUT_MS:30000}
+      temperature: ${AI_CASE_TEMPERATURE:0.2}
+      max-tokens: ${AI_CASE_MAX_TOKENS:8192}
+      deidentify: ${AI_CASE_DEIDENTIFY:true}
+      prompt-version: ${AI_CASE_PROMPT_VERSION:case-v1}
+      log-audit: ${AI_CASE_LOG_AUDIT:true}
+    # V2.51 经营洞察 AI（默认复用 case 的 DeepSeek/OpenAI 兼容配置）
+    analytics:
+      enabled: ${AI_ANALYTICS_ENABLED:true}
+      base-url: ${AI_ANALYTICS_BASE_URL:}
+      api-key: ${AI_ANALYTICS_API_KEY:}
+      model: ${AI_ANALYTICS_MODEL:}
+      openai-path: ${AI_ANALYTICS_PATH:}
+      timeout-ms: ${AI_ANALYTICS_TIMEOUT_MS:60000}
+      temperature: ${AI_ANALYTICS_TEMPERATURE:0.2}
+      max-tokens: ${AI_ANALYTICS_MAX_TOKENS:4096}
+      prompt-version: ${AI_ANALYTICS_PROMPT_VERSION:insight-v1}
+    # V2.50 影像 AI 分析（默认复用 case 的 DeepSeek/OpenAI 兼容配置）
+    media:
+      enabled: ${AI_MEDIA_ENABLED:true}
+      base-url: ${AI_MEDIA_BASE_URL:}
+      api-key: ${AI_MEDIA_API_KEY:}
+      model: ${AI_MEDIA_MODEL:}
+      openai-path: ${AI_MEDIA_PATH:}
+      timeout-ms: ${AI_MEDIA_TIMEOUT_MS:60000}
+      temperature: ${AI_MEDIA_TEMPERATURE:0.2}
+      max-tokens: ${AI_MEDIA_MAX_TOKENS:8192}
+      max-image-bytes: ${AI_MEDIA_MAX_IMAGE_BYTES:20971520}
+      deidentify: ${AI_MEDIA_DEIDENTIFY:true}
+      prompt-version: ${AI_MEDIA_PROMPT_VERSION:media-v1}
+  # 启动时自动建表（幂等，与 TableRegistry 保持一致）
+  schema:
+    init: ${SCHEMA_INIT:true}
+  pdf:
+    # 归档病历 PDF 的中文字体路径；空则自动探测系统 TTF
+    font-path: ${APP_PDF_FONT:}
+  oss:
+    # 影像资料对象存储（V2.47）：留空 AK/SK 或 enabled=false 时前端回退 IndexedDB
+    enabled: ${OSS_ENABLED:true}
+    region: ${OSS_REGION:cn-beijing}
+    endpoint: ${OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
+    bucket: ${OSS_BUCKET:}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    prefix: ${OSS_PREFIX:media}
+    # 预签名有效期（秒）
+    upload-url-ttl-seconds: ${OSS_UPLOAD_URL_TTL:600}
+    download-url-ttl-seconds: ${OSS_DOWNLOAD_URL_TTL:600}
+  jwt:
+    # M4-A 起默认开启；本地调试可 JWT_ENABLED=false 关闭
+    enabled: ${JWT_ENABLED:true}
+    # access 令牌 120 分钟；refresh 令牌 7 天（可续期换新）
+    secret: ${JWT_SECRET:dental-clinic-demo-secret-please-change-in-production}
+    expire-minutes: 120
+    refresh-days: ${JWT_REFRESH_DAYS:7}
+  demo:
+    # 是否暴露 /api/auth/demo 演示账号列表；生产必须设为 false
+    enabled: ${DEMO_ENABLED:true}
+
+logging:
+  level:
+    root: info
+    com.cosine.dental: info
+    org.springframework.jdbc.core: warn
